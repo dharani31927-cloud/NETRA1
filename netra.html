@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NETRA - Robot Mission Control</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(120deg, #101827, #071c40, #0864c5);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 45px;
+            border-bottom: 1px solid #344967;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box {
+            width: 42px;
+            height: 42px;
+            background: #27b9ed;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo h2 {
+            font-size: 23px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            color: #a9c7e8;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #22c5ff;
+        }
+
+        .right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .status {
+            font-size: 12px;
+        }
+
+        .green {
+            color: #00ff70;
+            font-size: 18px;
+        }
+
+        #clock {
+            color: #24c5ff;
+            font-weight: bold;
+        }
+
+        button {
+            background: #17b9ee;
+            color: #06243c;
+            border: none;
+            padding: 13px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #70dcff;
+        }
+
+        main {
+            min-height: calc(100vh - 90px);
+            padding: 30px;
+        }
+
+        #content {
+            padding: 20px;
+        }
+
+        @media(max-width: 900px) {
+            header {
+                height: auto;
+                padding: 20px;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .right {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <div class="logo-box">N</div>
+
+            <div>
+                <h2>NETRA</h2>
+                <p>ROBOT MISSION CONTROL</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" onclick="showPage('Dashboard')">Dashboard</a>
+            <a href="#" onclick="showPage('Fleet')">Fleet</a>
+            <a href="#" onclick="showPage('Telemetry')">Telemetry</a>
+            <a href="#" onclick="showPage('Alerts')">Alerts</a>
+        </nav>
+
+        <div class="right">
+
+            <div class="status">
+                <span class="green">●</span>
+                SYSTEM ONLINE
+            </div>
+
+            <div id="clock">15:23:31</div>
+
+            <button onclick="dispatchMission()">
+                + Dispatch Mission
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+        <div id="content"></div>
+    </main>
+
+    <script>
+
+        function updateClock() {
+            let time = new Date();
+
+            document.getElementById("clock").innerHTML =
+                time.toLocaleTimeString('en-GB');
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function showPage(page) {
+            document.getElementById("content").innerHTML =
+                "<h2>" + page + "</h2>";
+        }
+
+        function dispatchMission() {
+            alert("New Robot Mission Dispatched!");
+        }
+
+    </script>
+
+</body>
+</html>
